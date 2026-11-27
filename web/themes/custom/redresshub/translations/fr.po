@@ -277,3 +277,15 @@ msgstr "Afficher un bouton"
 
 msgid "A button below the text. The link text is the text on the button; for the URL, type the title of a page of this site, or a web address."
 msgstr "Un bouton sous le texte. Le texte du lien figure sur le bouton ; pour l’URL, tapez le titre d’une page de ce site, ou une adresse web."
+
+msgid "From (year)"
+msgstr "De (année)"
+
+msgid "Until (year)"
+msgstr "Jusqu’à (année)"
+
+msgid "Give the year in which it started."
+msgstr "Indiquez l’année où cela a commencé."
+
+msgid "The end cannot be before the start."
+msgstr "La fin ne peut pas précéder le début."

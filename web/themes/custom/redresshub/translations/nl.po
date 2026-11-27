@@ -279,3 +279,15 @@ msgstr "Een knop tonen"
 
 msgid "A button below the text. The link text is the text on the button; for the URL, type the title of a page of this site, or a web address."
 msgstr "Een knop onder de tekst. De linktekst staat op de knop; typ voor de URL de titel van een pagina van deze site, of een webadres."
+
+msgid "From (year)"
+msgstr "Van (jaar)"
+
+msgid "Until (year)"
+msgstr "Tot (jaar)"
+
+msgid "Give the year in which it started."
+msgstr "Geef het jaar waarin het begon."
+
+msgid "The end cannot be before the start."
+msgstr "Het einde kan niet voor het begin liggen."

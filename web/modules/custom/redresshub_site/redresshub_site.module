@@ -212,6 +212,11 @@ function redresshub_site_field_widget_single_element_form_alter(array &$element,
       $element['value']['#title'] = t('Start date and time');
       $element['end_value']['#title'] = t('End (optional)');
     }
+    // The period of research data: the site only shows years, so only years
+    // are asked.
+    elseif ($context['items']->getName() === 'field_period') {
+      _redresshub_site_period_years($element, $context);
+    }
   }
   // Entity Reference Modal puts its "+" button in the place of the help text
   // of the field; with one value (no table below which the text is shown),
@@ -281,6 +286,69 @@ function _redresshub_site_text_button_validate(array $element, \Drupal\Core\Form
   $parents = $element['#parents'];
   if (!$form_state->getValue(array_merge($parents, ['show_button']))) {
     $form_state->setValue(array_merge($parents, ['field_button']), [['uri' => '', 'title' => '']]);
+  }
+}
+
+/**
+ * The period as two years ("From", "Until") instead of two full dates.
+ *
+ * Stored as the first day of the start year and the last day of the end year;
+ * a date that is already there stays as it is while its year does not change.
+ */
+function _redresshub_site_period_years(array &$element, array $context): void {
+  $item = $context['items'][$context['delta']];
+  $parts = [
+    'value' => [t('From (year)'), $item->value, '-01-01'],
+    'end_value' => [t('Until (year)'), $item->end_value, '-12-31'],
+  ];
+  foreach ($parts as $key => [$title, $stored, $day]) {
+    $element[$key] = [
+      '#type' => 'number',
+      '#title' => $title,
+      '#min' => 1000,
+      '#max' => 2999,
+      '#step' => 1,
+      '#size' => 6,
+      '#default_value' => $stored ? (int) substr($stored, 0, 4) : NULL,
+      '#required' => $key === 'value' && $element['#required'],
+      '#redresshub_stored' => $stored,
+      '#redresshub_day' => $day,
+      '#element_validate' => ['_redresshub_site_period_year_validate'],
+    ];
+  }
+  // The check of the date widget expects dates; this one compares the years.
+  $element['#element_validate'] = array_filter(
+    $element['#element_validate'] ?? [],
+    fn($callback) => !(is_array($callback) && ($callback[1] ?? NULL) === 'validateStartEnd'),
+  );
+  $element['#element_validate'][] = '_redresshub_site_period_validate';
+}
+
+/**
+ * Element validation: a year as the date that is stored.
+ */
+function _redresshub_site_period_year_validate(array $element, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $year = trim((string) $element['#value']);
+  if ($year === '') {
+    $form_state->setValueForElement($element, NULL);
+    return;
+  }
+  $stored = (string) $element['#redresshub_stored'];
+  $date = str_starts_with($stored, sprintf('%04d-', (int) $year)) ? $stored : sprintf('%04d', (int) $year) . $element['#redresshub_day'];
+  $form_state->setValueForElement($element, $date);
+}
+
+/**
+ * Element validation: the period ends after it starts, and has a start.
+ */
+function _redresshub_site_period_validate(array $element, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $start = $element['value']['#value'];
+  $end = $element['end_value']['#value'];
+  if ($start === '' && $end !== '') {
+    $form_state->setError($element['value'], t('Give the year in which it started.'));
+  }
+  elseif ($start !== '' && $end !== '' && (int) $end < (int) $start) {
+    $form_state->setError($element['end_value'], t('The end cannot be before the start.'));
   }
 }
 
