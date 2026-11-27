@@ -11,6 +11,7 @@ use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Render\Element;
+use Drupal\Component\Render\MarkupInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
 use Drupal\node\Entity\Node;
@@ -318,7 +319,7 @@ function _redresshub_network_keywords(): array {
  * linked research data in the facts (js/explorer-ui.js). Other links stay as
  * they are.
  */
-function _redresshub_explorer_text_links(string $html): Markup {
+function _redresshub_explorer_text_links(string $html): MarkupInterface|string {
   if (!str_contains($html, '<a ')) {
     return Markup::create($html);
   }
