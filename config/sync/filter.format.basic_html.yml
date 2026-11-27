@@ -16,6 +16,12 @@ filters:
     status: true
     weight: 11
     settings: {  }
+  entity_links:
+    id: entity_links
+    provider: filter
+    status: true
+    weight: 15
+    settings: {  }
   filter_align:
     id: filter_align
     provider: filter
@@ -34,7 +40,7 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<br> <p> <h3 id> <h4 id> <cite> <dl> <dt> <dd> <a hreflang href> <blockquote cite> <ul type> <ol start type> <strong> <em> <code> <li> <img src alt data-entity-uuid data-entity-type height width data-caption data-align> <span class="text-accent">'
+      allowed_html: '<br> <p> <h3 id> <h4 id> <cite> <dl> <dt> <dd> <a hreflang href data-entity-type data-entity-uuid data-entity-metadata> <blockquote cite> <ul type> <ol start type> <strong> <em> <code> <li> <img data-link-entity-type data-link-entity-uuid src alt data-entity-uuid data-entity-type height width data-caption data-align> <span class="text-accent">'
       filter_html_help: false
       filter_html_nofollow: false
   filter_html_image_secure:
