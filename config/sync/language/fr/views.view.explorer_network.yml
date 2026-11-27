@@ -10,6 +10,9 @@ display:
             label: Période
           from_label: De
           to_label: À
+        type:
+          expose:
+            label: "Type d'initiative"
       exposed_form:
         options:
           submit_button: 'Appliquer les filtres'

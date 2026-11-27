@@ -10,6 +10,9 @@ display:
             label: Periode
           from_label: Van
           to_label: Tot
+        type:
+          expose:
+            label: 'Type initiatief'
       exposed_form:
         options:
           submit_button: 'Filters toepassen'

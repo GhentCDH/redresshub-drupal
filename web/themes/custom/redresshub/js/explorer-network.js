@@ -4,7 +4,7 @@
  * network instead of all initiatives at once.
  *
  * - The Network button of the toolbar gets a random keyword, unless a keyword
- *   is chosen already (the filters the views share).
+ *   or a type is chosen already (the filters the views share).
  * - Opening the network without a keyword in another way (a bookmark, a
  *   shared link) loads it again with a random keyword.
  * - Choosing "- Any -" or removing the keyword in the network itself changes
@@ -22,7 +22,7 @@
    */
   const withRandomKeyword = (href) => {
     const url = new URL(href, window.location.href);
-    if (!keywords.length || url.searchParams.get('view') !== 'network' || url.searchParams.has('keyword')) {
+    if (!keywords.length || url.searchParams.get('view') !== 'network' || url.searchParams.has('keyword') || url.searchParams.has('type')) {
       return null;
     }
     url.searchParams.set('keyword', keywords[Math.floor(Math.random() * keywords.length)]);

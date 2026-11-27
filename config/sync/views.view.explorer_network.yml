@@ -4,13 +4,14 @@ status: true
 dependencies:
   config:
     - search_api.index.all_content
+    - taxonomy.vocabulary.initiative_type
     - taxonomy.vocabulary.keywords
   module:
-    - views_filters_summary
-    - search_api_range_filter
     - network_views
     - search_api
+    - search_api_range_filter
     - user
+    - views_filters_summary
 id: explorer_network
 label: 'Explorer: network'
 module: views
@@ -98,6 +99,27 @@ display:
           operator: in
           value:
             '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
+        type:
+          id: type
+          table: search_api_index_all_content
+          field: field_initiative_type_i
+          plugin_id: search_api_term
+          operator: or
+          value: {  }
+          exposed: true
+          expose:
+            operator_id: type_op
+            label: 'Type of initiative'
+            use_operator: false
+            identifier: type
+            required: false
+            remember: false
+            multiple: false
+            reduce: false
+          vid: initiative_type
+          type: select
+          hierarchy: false
+          limit: true
         keyword:
           id: keyword
           table: search_api_index_all_content

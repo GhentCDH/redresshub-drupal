@@ -153,10 +153,10 @@ msgstr "Rechercher un mot"
 
 msgid ""
 "The network shows how initiatives are linked by their keywords; only "
-"the keyword and period filters apply."
+"the type, keyword and period filters apply."
 msgstr ""
 "Le réseau montre comment les initiatives sont liées par leurs "
-"mots-clés ; seuls les filtres des mots-clés et de la période "
+"mots-clés ; seuls les filtres du type, des mots-clés et de la période "
 "s'appliquent."
 
 msgid "Map"
