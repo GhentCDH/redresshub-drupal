@@ -304,9 +304,11 @@
               form.requestSubmit();
             }
           }
-          // Linked research data in the panel (it has no page of its own).
+          // Linked research data in the panel (it has no page of its own):
+          // the buttons of the facts and the links in the text.
           const link = event.target.closest('[data-explorer-nid]');
           if (link) {
+            event.preventDefault();
             openNode(link.closest('.explorer__view'), link.dataset.explorerNid);
           }
           if (event.target.closest('.explorer__panel-close')) {
