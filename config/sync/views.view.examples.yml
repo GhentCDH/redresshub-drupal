@@ -11,8 +11,8 @@ dependencies:
 id: examples
 label: 'Examples (overview)'
 module: views
-description: 'The examples as cards, on the Examples page (block).'
-tag: ''
+description: 'Shown with the View paragraph (Examples).'
+tag: paragraph
 base_table: node_field_data
 base_field: nid
 display:

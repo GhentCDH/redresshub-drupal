@@ -12,8 +12,8 @@ dependencies:
 id: events
 label: 'Events (Moments ahead)'
 module: views
-description: 'Shown with the View paragraph.'
-tag: ''
+description: 'Shown with the View paragraph (Moments ahead).'
+tag: paragraph
 base_table: node_field_data
 base_field: nid
 display:

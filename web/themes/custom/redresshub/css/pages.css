@@ -629,6 +629,12 @@
   margin-top: 2.5rem;
 }
 
+/* An overview (the View paragraph: fragments, examples, events) below the
+   text of the page: more space. */
+.paragraph + .view-block {
+  margin-top: 5rem;
+}
+
 .align--center {
   text-align: center;
 }
