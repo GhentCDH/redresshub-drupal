@@ -190,9 +190,13 @@ function redresshub_preprocess_node(array &$variables): void {
     $date = $node->get('field_event_date')->first();
     if ($date && $date->start_date) {
       $formatter = \Drupal::service('date.formatter');
-      $format = 'F j, Y';
-      $start = $formatter->format($date->start_date->getTimestamp(), 'custom', $format);
-      $end = $date->end_date ? $formatter->format($date->end_date->getTimestamp(), 'custom', $format) : NULL;
+      // In the language of the page: "May 15, 2099", "15 mei 2099",
+      // "15 mai 2099".
+      $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+      $variables['#cache']['contexts'][] = 'languages:language_interface';
+      $format = $langcode === 'en' ? 'F j, Y' : 'j F Y';
+      $start = $formatter->format($date->start_date->getTimestamp(), 'custom', $format, NULL, $langcode);
+      $end = $date->end_date ? $formatter->format($date->end_date->getTimestamp(), 'custom', $format, NULL, $langcode) : NULL;
       $variables['event_date'] = $end && $end !== $start ? "$start – $end" : $start;
     }
     if (!$node->get('field_link')->isEmpty()) {

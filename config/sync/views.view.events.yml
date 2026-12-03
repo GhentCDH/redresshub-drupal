@@ -113,6 +113,7 @@ display:
     display_plugin: block
     position: 1
     display_options:
+      rendering_language: '***LANGUAGE_language_content***'
       display_extenders: {  }
       block_description: 'Upcoming events (timeline)'
       block_hide_empty: true
