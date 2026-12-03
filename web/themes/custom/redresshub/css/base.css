@@ -74,6 +74,18 @@ a:hover {
   color: var(--crimson-dark);
 }
 
+/* Links in running text: underlined, so a link differs from words that are
+   only in the accent colour. Buttons and "Read more" stay as they are. */
+:is(.prose, .explorer__panel-text, .event__text, .tile-text, .tile-reflection) a:not(.button, .tile-more) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:is(.prose, .explorer__panel-text, .event__text, .tile-text, .tile-reflection) a:not(.button, .tile-more):hover {
+  text-decoration-thickness: 2px;
+}
+
 :focus-visible {
   outline: 2px solid var(--crimson);
   outline-offset: 2px;

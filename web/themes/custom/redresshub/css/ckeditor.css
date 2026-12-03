@@ -30,3 +30,10 @@ b {
   font-size: 1.0625rem;
   font-weight: 700;
 }
+
+/* Links underlined, as on the site. */
+.ck-content a {
+  color: #914853;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
