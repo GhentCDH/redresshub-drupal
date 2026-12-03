@@ -19,7 +19,7 @@ settings:
   default_form_exception_message: 'Unable to display this webform. Please contact the site administrator.'
   default_form_confidential_message: 'This form is confidential. You must <a href="[site:login-url]/logout?destination=[current-page:url:relative]">Log out</a> to submit it.'
   default_form_access_denied_message: 'Please log in to access this form.'
-  default_form_disable_remote_addr: false
+  default_form_disable_remote_addr: true
   default_form_novalidate: false
   default_form_disable_inline_errors: false
   default_form_required: false
